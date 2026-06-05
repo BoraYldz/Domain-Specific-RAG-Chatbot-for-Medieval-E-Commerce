@@ -1,0 +1,9 @@
+#run py -m pip install -r requirements.txt on terminal
+
+
+pymongo
+python-dotenv
+chromadb
+sentence-transformers
+streamlit
+requests
