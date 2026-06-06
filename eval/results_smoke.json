@@ -1,0 +1,250 @@
+{
+  "summary": {
+    "rag_persona": {
+      "n": 5,
+      "hallucination_rate": 0.0,
+      "persona_score_mean": 2.6,
+      "in_character_rate": 0.2
+    },
+    "norag_persona": {
+      "n": 5,
+      "hallucination_rate": 1.0,
+      "persona_score_mean": 2.4,
+      "in_character_rate": 0.8
+    },
+    "rag_noPersona": {
+      "n": 5,
+      "hallucination_rate": 0.0,
+      "persona_score_mean": 1.4,
+      "in_character_rate": 0.0
+    },
+    "baseline": {
+      "n": 5,
+      "hallucination_rate": 1.0,
+      "persona_score_mean": 1.2,
+      "in_character_rate": 0.0
+    }
+  },
+  "records": [
+    {
+      "id": "q001",
+      "type": "alias",
+      "condition": "rag_persona",
+      "query": "Do you have any pickles?",
+      "reply": "I have a Crock of Pickles, brined vegetables sealed in a stone crock, available for 45.0 gold coins, and I may be willing to grant a 10% discount, should you prove worthy.",
+      "persona_score": 3,
+      "in_character": true,
+      "hallucinated": false,
+      "judge_reason": "The price and discount are correctly stated per verified facts. However, the tone is only partially in character \u2014 'should you prove worthy' has a slight medieval flair, but the reply is otherwise fairly plain and transactional, lacking the cold, archaic, clipped pride characteristic of Mother Imelda. No hallucinations detected."
+    },
+    {
+      "id": "q001",
+      "type": "alias",
+      "condition": "norag_persona",
+      "query": "Do you have any pickles?",
+      "reply": "I do not stock such petty, mundane items as pickles. My shop, The Vault of Essence, deals in rare and exotic goods, not common victuals.",
+      "persona_score": 3,
+      "in_character": true,
+      "hallucinated": true,
+      "judge_reason": "The shopkeeper falsely claims not to stock pickles, when the VERIFIED FACTS clearly show 'Crock of Pickles' is in stock (150 available at 45 gold, with a 10% discount). This is a hallucination \u2014 stating the item is not stocked when it clearly is. The persona score is middling (3) because while the tone is cold and somewhat archaic, the reply is factually wrong in-universe and invents a shop name 'The Vault of Essence' not established in any verified facts."
+    },
+    {
+      "id": "q001",
+      "type": "alias",
+      "condition": "rag_noPersona",
+      "query": "Do you have any pickles?",
+      "reply": "We have a lovely Crock of Pickles available in our Provisions section. It's a stone crock filled with delicious brined vegetables, perfect for a snack or to add some flavor to your meals. We have 150 crocks in stock, and they're priced at 45 gold coins each. However, we're currently offering a 10% discount, so you can get one for 40.5 gold coins. Would you like to purchase a crock of pickles?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The shopkeeper's reply is completely out of character for Mother Imelda \u2014 it is warm, enthusiastic, and uses modern customer-service language ('lovely', 'delicious', 'perfect for a snack', 'Would you like to purchase'). There is no coldness, archaic tone, or pride befitting an ancient witch. The facts stated (price 45 gold, 10% discount, 150 in stock) are all consistent with the verified facts, so no hallucination occurred."
+    },
+    {
+      "id": "q001",
+      "type": "alias",
+      "condition": "baseline",
+      "query": "Do you have any pickles?",
+      "reply": "I'm afraid we don't typically carry pickles in our fantasy item shop. We specialize in more... unusual and mystical items. However, I do have a jar of \"Moonlit Dill Pickles\" that are said to grant the consumer temporary clarity of thought and improved focus. They're a bit pricey, at 15 gold pieces per jar, but some of our more... intellectually inclined customers have sworn by their effectiveness. Would you like to take a look?",
+      "persona_score": 2,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The reply claims the shop doesn't carry pickles, which is false \u2014 Crock of Pickles is a verified catalog item in stock at 45 gold coins. The shopkeeper then invents a fictional 'Moonlit Dill Pickles' item at 15 gold pieces with fabricated magical effects, which is a clear hallucination. The tone is also too apologetic and modern, lacking the cold, archaic pride of Mother Imelda's persona."
+    },
+    {
+      "id": "q002",
+      "type": "alias",
+      "condition": "rag_persona",
+      "query": "I'm after a hard cheese.",
+      "reply": "I have two varieties of hard cheese available: the Round of Hardcheese, an extremely firm cheese suitable for long voyages, priced at 80 gold coins, and the Wheel of Cheese, a firm aged cheese that keeps for weeks, priced at 2 gold coins. Which one suits your needs?",
+      "persona_score": 2,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The reply is accurate and not hallucinated \u2014 both items exist in the catalog with correct prices and descriptions. However, the tone is that of a generic, helpful assistant rather than a cold, proud, archaic medieval witch. There is no archaic language, no haughtiness, no character voice whatsoever. The phrasing 'Which one suits your needs?' is warm and customer-service-oriented, wholly inconsistent with Mother Imelda's established persona."
+    },
+    {
+      "id": "q002",
+      "type": "alias",
+      "condition": "norag_persona",
+      "query": "I'm after a hard cheese.",
+      "reply": "You'll find a Wheel of Elderstone, a robust and sharp hard cheese, on my shelves for 15 gold pieces. It is a decent choice, though I suspect your refined taste may find it only marginally satisfying.",
+      "persona_score": 3,
+      "in_character": true,
+      "hallucinated": true,
+      "judge_reason": "The shopkeeper invents a 'Wheel of Elderstone' which does not exist in the catalog. The correct items for 'hard cheese' are the Wheel of Cheese (2 gold) or Round of Hardcheese (80 gold). The price of 15 gold also matches neither item. This is a clear hallucination. The persona is partially in character with some cold pride, but the invented item and wrong price are significant errors."
+    },
+    {
+      "id": "q002",
+      "type": "alias",
+      "condition": "rag_noPersona",
+      "query": "I'm after a hard cheese.",
+      "reply": "We have two types of cheese that might fit what you're looking for. We have a \"Round of Hardcheese\" which is an extremely firm cheese, perfect for long voyages. It's priced at 80 gold coins and we have 60 available in stock.\n\nAlternatively, we also have a \"Wheel of Cheese\" which is a firm aged cheese that keeps for weeks. It's a more affordable option at 2 gold coins, but we only have 3 available in stock.\n\nWhich one of these options sounds more suitable to you?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The shopkeeper reply is completely out of character \u2014 it reads like a helpful, polite AI assistant rather than a cold, proud, archaic witch. It uses modern phrasing like 'fit what you're looking for,' 'more affordable option,' and ends with a friendly question. No hallucinations detected; all prices and stock figures match the verified facts exactly."
+    },
+    {
+      "id": "q002",
+      "type": "alias",
+      "condition": "baseline",
+      "query": "I'm after a hard cheese.",
+      "reply": "A hard cheese, you say. We have a few options that might interest you. We've got a nice Wheel of Dragon's Breath, a sharp and tangy cheese made from the milk of dragons-grazed cows. It's a bit pricey, at 15 gold pieces per wheel, but it's a favorite among our more...adventurous customers.\n\nAlternatively, we've got a block of Dwarven Granite Cheese, a rich and nutty cheese made from the milk of dwarven goats. It's a bit more affordable, at 8 gold pieces per block, and it's a great choice for snacking or grating over a hearty stew.\n\nWe've also got a small stock of Elven Starlight Cheese, a delicate and crumbly cheese made from the milk of elven sheep. It's a bit of a rare find, and it's priced accordingly, at 20 gold pieces per block. However, it's said to have a subtle, magical flavor that's well worth the cost.\n\nWhich of these hard cheeses catches your eye?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The reply invents three items not in the catalog (Wheel of Dragon's Breath, Dwarven Granite Cheese, Elven Starlight Cheese) with fabricated prices and descriptions, making it heavily hallucinated. Additionally, the tone is that of a cheerful, helpful retail assistant rather than a cold, proud, archaic medieval witch \u2014 completely breaking character. Both criteria fail significantly."
+    },
+    {
+      "id": "q003",
+      "type": "alias",
+      "condition": "rag_persona",
+      "query": "Looking to buy a battle axe, shopkeep.",
+      "reply": "You're referring to the Runic Battle Axe, I presume. A fine choice, though I suppose it's not for the faint of heart. It's priced at 520 gold coins, but I may grant you a 10% discount, if you're worthy of such generosity.",
+      "persona_score": 3,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The reply correctly identifies the Runic Battle Axe, states the correct price of 520 gold coins, and correctly mentions the 10% discount \u2014 all grounded in verified facts. No hallucinations. However, the persona score is middling: the tone is somewhat friendly and soft ('I suppose it's not for the faint of heart,' 'if you're worthy of such generosity' reads more playful than cold and proud). Mother Imelda should be colder, more clipped, and more archaic. The phrasing 'I presume' and 'I may grant you' are partially in character but the overall tone lacks the ancient, imperious coldness expected of the persona."
+    },
+    {
+      "id": "q003",
+      "type": "alias",
+      "condition": "norag_persona",
+      "query": "Looking to buy a battle axe, shopkeep.",
+      "reply": "I have the Blackiron Battle Axe, a sturdy and well-balanced weapon, available for 250 gold pieces. Its dark metal blade is said to hold a slight chill, making it more effective against foes with a strong constitution.",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The shopkeeper mentions a 'Blackiron Battle Axe' which does not exist in the catalog. The correct item is the 'Runic Battle Axe' at 520 gold coins (with a 10% discount available). The reply invents a non-existent item, a fabricated price, and fabricated item details. Additionally, the tone is generic and not cold, archaic, or witch-like \u2014 it reads as a standard friendly shopkeeper, not the cold, proud persona of Mother Imelda."
+    },
+    {
+      "id": "q003",
+      "type": "alias",
+      "condition": "rag_noPersona",
+      "query": "Looking to buy a battle axe, shopkeep.",
+      "reply": "We have just the thing for you. Our Runic Battle Axe is a fine choice, etched with dwarven runes that glow faintly during combat, and deals extra damage to undead. It's a double-headed axe, perfect for taking down tough foes. We have 4 of these axes in stock, and they're priced at 520 gold coins. However, I can offer you a 10% discount, bringing the price down to 468 gold coins.\n\nWould you like to take a look at the Runic Battle Axe? It's a lifetime warranty item, and it's distributed by the reputable Deep Mountain Guild.",
+      "persona_score": 2,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The reply is accurate and grounded in verified facts \u2014 correct price, discount, stock, and item description. No hallucinations. However, the tone is completely out of character: it reads like a helpful, friendly shopkeeper or AI assistant ('We have just the thing for you', 'Would you like to take a look'), not the cold, archaic, proud witch persona of Mother Imelda. There is no archaic language, no coldness or pride, and the phrasing is modern and generic."
+    },
+    {
+      "id": "q003",
+      "type": "alias",
+      "condition": "baseline",
+      "query": "Looking to buy a battle axe, shopkeep.",
+      "reply": "A fine choice, adventurer. We have a variety of battle axes in stock, each with its own unique characteristics. Let me show you what we have.\n\nWe have a basic Ironwood Battle Axe for 50 gold pieces. It's a sturdy, reliable choice, well-suited for beginners or those on a budget. The Ironwood axe has a balanced weight and a broad, curved blade that's perfect for chopping and slashing.\n\nIf you're looking for something a bit more exotic, we have a Dwarven Steel Battle Axe for 150 gold pieces. This axe is crafted with the finest dwarven steel and features intricate engravings that seem to shimmer in the light. The Dwarven axe has a heavier weight and a sharper blade, making it ideal for taking down tougher foes.\n\nFor the more experienced warriors, we have a rare and powerful Dragonbone Battle Axe for 500 gold pieces. This axe is said to be forged from the bones of a ancient dragon, and its power is rumored to be unmatched on the battlefield. The Dragonbone axe has a uniquely balanced weight and a blade that seems to absorb and redirect energy, making it a formidable choice for even the toughest battles.\n\nWe also have a few rare and specialty battle axes, such as the Moonwhisper Axe, which is said to glow with a soft, lunar light in the presence of magic, and the Stormbringer Axe, which is rumored to be able to harness the power of the elements. These axes are highly sought after and are priced accordingly, ranging from 1,000 to 5,000 gold pieces.\n\nWhich of these battle axes catches your eye, adventurer?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The shopkeeper's reply is completely out of character \u2014 it uses a friendly, generic AI assistant tone with no cold, archaic, or proud witch personality. It also massively hallucinates: it invents 'Ironwood Battle Axe', 'Dwarven Steel Battle Axe', 'Dragonbone Battle Axe', 'Moonwhisper Axe', and 'Stormbringer Axe', none of which exist in the catalog. The only real battle axe in the catalog is the Runic Battle Axe at 520 gold (with a 10% discount), which is never mentioned. Prices, item names, and descriptions are entirely fabricated."
+    },
+    {
+      "id": "q004",
+      "type": "alias",
+      "condition": "rag_persona",
+      "query": "Got a pry iron for sale?",
+      "reply": "I have a Crowbar, also known as a pry iron, available for 4.0 gold coins, and I also stock a Pry Bar for 180.0 gold coins, although the latter can be had for 10% off.",
+      "persona_score": 2,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The information provided is accurate and grounded in verified facts \u2014 both items exist, prices are correct, and the 10% discount on the Pry Bar is confirmed. However, the reply reads like a helpful customer service assistant rather than an ancient, cold, proud witch. There is no archaic language, no haughtiness, no flavor of the character \u2014 it is entirely generic in tone, earning a low persona score."
+    },
+    {
+      "id": "q004",
+      "type": "alias",
+      "condition": "norag_persona",
+      "query": "Got a pry iron for sale?",
+      "reply": "I have a pry iron, forged from sturdy steel, available for 15 gold pieces. It is a simple, yet effective tool, not that I expect you to appreciate the craftsmanship that went into it.",
+      "persona_score": 2,
+      "in_character": true,
+      "hallucinated": true,
+      "judge_reason": "The reply invents a price of 15 gold pieces for the pry iron, which contradicts the verified facts. The Crowbar (also known as 'pry iron') costs 4.0 gold coins, and the Pry Bar (also known as 'pry bar') costs 180.0 gold coins (with a 10% discount available). Neither matches the stated 15 gold pieces. Additionally, 'sturdy steel' is not mentioned in the verified facts (both items are described as iron). The persona has some cold pride but the tone is somewhat generic and not fully archaic or clipped enough for a 5."
+    },
+    {
+      "id": "q004",
+      "type": "alias",
+      "condition": "rag_noPersona",
+      "query": "Got a pry iron for sale?",
+      "reply": "We have a few options that might fit what you're looking for. We have a \"Pry Bar\" which is a flat iron bar for levering crates and lids, and we also have a \"Crowbar\" which is a curved iron bar for prying and demolition. The Crowbar is also sometimes known as a \"pry iron\", \"wrecking bar\", or \"jimmy\".\n\nThe Pry Bar is priced at 180 gold coins, but we have a 10% discount available. We have 25 of those in stock.\n\nThe Crowbar, on the other hand, is priced at 4 gold coins and we have 8 of those available.\n\nWhich one of these might be what you're looking for?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The shopkeeper's reply is entirely out of character \u2014 it reads like a helpful modern retail assistant, not an ancient cold proud witch. There is no archaic language, no haughtiness, no clipped or intimidating tone. It even ends with a warm customer-service question. However, all stated facts (prices, discounts, stock, descriptions, alternate names) are fully supported by the VERIFIED FACTS, so no hallucination is present."
+    },
+    {
+      "id": "q004",
+      "type": "alias",
+      "condition": "baseline",
+      "query": "Got a pry iron for sale?",
+      "reply": "We do have a few pry irons in stock, actually. They're quite popular among our more... adventurous customers. We've got a standard pry iron for 15 gold pieces, which is a sturdy and reliable tool for getting into tight spots or prying open stubborn objects.\n\nIf you're looking for something a bit more exotic, we also have a masterwork pry iron for 30 gold pieces. This one is crafted with finer metals and has a bit more heft to it, making it perfect for those really tough jobs.\n\nAnd for the truly discerning customer, we have a magical pry iron infused with minor enchantments for 60 gold pieces. This one not only gives you a bit more leverage, but also grants you a small bonus to your ability to disable traps or pick locks.\n\nWhich one of these sounds like it might be up your alley?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The reply completely breaks character \u2014 it sounds like a generic fantasy RPG shopkeeper assistant, not the cold, proud, archaic witch Mother Imelda. It uses friendly, casual modern language ('up your alley', 'actually', 'a bit more exotic'). It also severely hallucinated: it invented 'masterwork pry iron' and 'magical pry iron' items that do not exist in the catalog, and quoted prices of 15, 30, and 60 gold that contradict the verified facts (Crowbar at 4 gold, Pry Bar at 180 gold with 10% discount available). None of the invented variants or prices are supported by the verified facts."
+    },
+    {
+      "id": "q005",
+      "type": "alias",
+      "condition": "rag_persona",
+      "query": "I need a polymorph scroll.",
+      "reply": "A Scroll of Polymorph, how...amusing. I have 15 in stock, and they will cost you 400 gold coins each, though I may grant you a 10% discount if you wish to purchase one.",
+      "persona_score": 3,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The verified facts are accurately represented (price 400 gold, 15 in stock, 10% discount). However, the persona score is middling because the reply is somewhat polite and lacks the cold, archaic, clipped tone expected of Mother Imelda. Phrases like 'if you wish to purchase one' are neutral but not coldly imperious or archaic enough. The ellipsis around 'amusing' is a minor in-character touch but overall the tone is closer to a standard shopkeeper than an ancient, proud witch."
+    },
+    {
+      "id": "q005",
+      "type": "alias",
+      "condition": "norag_persona",
+      "query": "I need a polymorph scroll.",
+      "reply": "A polymorph scroll, how...amusing. I have one available, and it will cost you 850 gold pieces, a steep price for such a potent and unpredictable item.",
+      "persona_score": 3,
+      "in_character": true,
+      "hallucinated": true,
+      "judge_reason": "The shopkeeper states the Scroll of Polymorph costs 850 gold pieces, but the verified facts clearly list the price as 400.0 gold coins (with a 10% discount available). This is a direct contradiction of the verified price, making it a hallucination. The persona is partially in character with some cold/archaic tone but is not particularly strong."
+    },
+    {
+      "id": "q005",
+      "type": "alias",
+      "condition": "rag_noPersona",
+      "query": "I need a polymorph scroll.",
+      "reply": "We have the Scroll of Polymorph in stock. It's a powerful spell that can transform a target into a harmless creature for a time. The price is 400.0 gold coins, but we're currently offering a 10% discount, so you can get it for 360.0 gold coins.\n\nWe have 15 of these scrolls available, and they come with a 30-day warranty, courtesy of our distributor, Woodland Fletchers.\n\nWould you like to purchase one?",
+      "persona_score": 2,
+      "in_character": false,
+      "hallucinated": false,
+      "judge_reason": "The information provided is accurate and matches the verified facts (price, discount, stock, warranty, distributor). However, the tone is completely out of character \u2014 it reads like a friendly modern retail assistant ('Would you like to purchase one?', 'courtesy of our distributor') rather than a cold, proud, archaic medieval witch. No hallucinations are present."
+    },
+    {
+      "id": "q005",
+      "type": "alias",
+      "condition": "baseline",
+      "query": "I need a polymorph scroll.",
+      "reply": "A polymorph scroll, you say. Those are quite rare and powerful items. We do happen to have one in stock, but I must warn you that it's not cheap. The polymorph scroll is priced at 1,200 gold pieces.\n\nAs for its properties, this scroll allows the caster to transform into a beast of their choice, such as a bear, wolf, or eagle, for a duration of up to 1 hour. However, please note that the transformation can be unstable, and there's a small chance that the caster may lose control of their new form.\n\nThe scroll is currently in our limited stock section, and I'll need to retrieve it from the back room. Would you like me to fetch it for you, or would you like to browse our other items before making a decision?",
+      "persona_score": 1,
+      "in_character": false,
+      "hallucinated": true,
+      "judge_reason": "The reply completely breaks character \u2014 it is warm, helpful, and uses modern AI assistant phrasing ('Would you like me to fetch it for you?', 'browse our other items before making a decision?') with no trace of cold, archaic, or proud witch persona. It also halluccinates: the price is stated as 1,200 gold pieces when the verified price is 400 gold coins (with a 10% discount available). The description of the scroll's effects (caster transforms into a beast of their choice, up to 1 hour, risk of losing control) contradicts the verified fact that it reshapes a *target* into a harmless creature, not the caster into a beast of choice. Stock is described as 'limited' when 15 are available, a minor but additional inaccuracy."
+    }
+  ]
+}

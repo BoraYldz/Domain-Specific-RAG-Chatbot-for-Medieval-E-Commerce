@@ -3,3 +3,6 @@ faiss_db/
 __pycache__/
 *.pyc
 .venv/
+.DS_Store
+# Resumable eval caches (the .json result files are the keepers)
+eval/results_*.jsonl

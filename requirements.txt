@@ -10,3 +10,7 @@ requests
 groq
 faiss-cpu
 numpy
+rank_bm25
+anthropic
+openai
+matplotlib
