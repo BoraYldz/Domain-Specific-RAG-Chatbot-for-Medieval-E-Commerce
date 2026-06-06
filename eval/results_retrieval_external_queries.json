@@ -1,0 +1,491 @@
+{
+  "dense": {
+    "n": 19,
+    "top_k_accuracy": {
+      "1": 0.7895,
+      "3": 0.8947,
+      "5": 0.8947
+    },
+    "mrr": 0.8492,
+    "per_query": [
+      {
+        "id": "x001",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x002",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x003",
+        "type": "intent",
+        "rr": 0.5,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x004",
+        "type": "intent",
+        "rr": 0.0588,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x005",
+        "type": "intent",
+        "rr": 0.5,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x006",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x007",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x008",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x009",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x010",
+        "type": "intent",
+        "rr": 0.0769,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x011",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x012",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x013",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x014",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x015",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x016",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x017",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x018",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x019",
+        "type": "haggle",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      }
+    ]
+  },
+  "bm25": {
+    "n": 19,
+    "top_k_accuracy": {
+      "1": 0.5789,
+      "3": 0.7895,
+      "5": 0.8421
+    },
+    "mrr": 0.6799,
+    "per_query": [
+      {
+        "id": "x001",
+        "type": "intent",
+        "rr": 0.1111,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x002",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x003",
+        "type": "intent",
+        "rr": 0.0093,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x004",
+        "type": "intent",
+        "rr": 0.0476,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x005",
+        "type": "intent",
+        "rr": 0.3333,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x006",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x007",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x008",
+        "type": "intent",
+        "rr": 0.5,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x009",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x010",
+        "type": "intent",
+        "rr": 0.25,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true
+      },
+      {
+        "id": "x011",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x012",
+        "type": "multi_item",
+        "rr": 0.3333,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x013",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x014",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x015",
+        "type": "multi_item",
+        "rr": 0.3333,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x016",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x017",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x018",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x019",
+        "type": "haggle",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      }
+    ]
+  },
+  "hybrid": {
+    "n": 19,
+    "top_k_accuracy": {
+      "1": 0.7368,
+      "3": 0.8421,
+      "5": 0.8947
+    },
+    "mrr": 0.8057,
+    "per_query": [
+      {
+        "id": "x001",
+        "type": "intent",
+        "rr": 0.3333,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x002",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x003",
+        "type": "intent",
+        "rr": 0.0588,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x004",
+        "type": "intent",
+        "rr": 0.1667,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": false
+      },
+      {
+        "id": "x005",
+        "type": "intent",
+        "rr": 0.5,
+        "hit@1": false,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x006",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x007",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x008",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x009",
+        "type": "intent",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x010",
+        "type": "intent",
+        "rr": 0.25,
+        "hit@1": false,
+        "hit@3": false,
+        "hit@5": true
+      },
+      {
+        "id": "x011",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x012",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x013",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x014",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x015",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x016",
+        "type": "multi_item",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x017",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x018",
+        "type": "out_of_stock",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      },
+      {
+        "id": "x019",
+        "type": "haggle",
+        "rr": 1.0,
+        "hit@1": true,
+        "hit@3": true,
+        "hit@5": true
+      }
+    ]
+  }
+}

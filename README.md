@@ -107,6 +107,50 @@ Streamlit Chat UI
 
 ---
 
+## Evaluation
+
+The full evaluation (datasets, metrics, ablations, results, caveats) is documented
+in **[EVALUATION.md](EVALUATION.md)** — start there. Everything lives in `eval/`.
+
+Headline results (generation eval ran on Claude Haiku as a fallback generator —
+see EVALUATION.md §8.1):
+
+| Metric | Result | Target |
+|---|---|---|
+| Hallucination (RAG) | 2.5% in-house / 4.5% external | ≤5% ✅ |
+| Hallucination (baseline) | 40.7% / 77.3% | ≥30% ✅ |
+| Persona (hardened prompt) | 4.03 / 4.32 | ≥4.0 ✅ |
+| Top-5 retrieval (hybrid) | 100% / 89.5% | ≥80% ✅ |
+
+Reproduce (after `ingest.py`):
+
+```bash
+# datasets (deterministic)
+python eval/make_queries.py            # in-house (81)
+python eval/make_external.py           # external (22)
+
+# retrieval metrics (no API key needed)
+python eval/run_retrieval.py
+python eval/run_retrieval.py --queries eval/external_queries.jsonl
+
+# generation eval + ablations (needs ANTHROPIC_API_KEY for the judge;
+# --provider selects the generator: groq | anthropic | cerebras | sambanova)
+python eval/run_generation.py --provider anthropic --sleep 0.5
+python eval/run_generation.py --provider anthropic --sleep 0.5 \
+    --queries eval/external_queries.jsonl
+
+# persona-hardening ablation (cheaper light judge)
+python eval/run_generation.py --provider anthropic --conditions rag_persona \
+    --persona-hardened --light-judge --out eval/results_hardened.json
+
+# report assets
+python eval/make_summary.py            # eval/results_summary.{csv,md}
+python eval/make_figures.py            # eval/figures/*.png
+```
+
+Templates for the two open instructor requirements (real external queries +
+satisfaction ratings) are in `eval/templates/`.
+
 ## Team
 
 - Bora Yıldız — 00034546

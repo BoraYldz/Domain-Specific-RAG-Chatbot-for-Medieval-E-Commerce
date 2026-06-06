@@ -1,0 +1,3 @@
+{"query": "REPLACE ME — paste exactly what the tester typed", "gold": ["Exact Catalog Item Name"], "type": "intent", "source": "external_real"}
+{"query": "do you have anything to keep me warm on the road?", "gold": [], "type": "intent", "source": "external_real"}
+{"query": "whats your cheapest weapon", "gold": [], "type": "intent", "source": "external_real"}

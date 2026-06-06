@@ -1,0 +1,22 @@
+section,metric,in_house,external
+retrieval,dense Top-5,100.0%,89.5%
+retrieval,dense MRR,0.97,0.85
+retrieval,bm25 Top-5,98.6%,84.2%
+retrieval,bm25 MRR,0.95,0.68
+retrieval,hybrid Top-5,100.0%,89.5%
+retrieval,hybrid MRR,0.96,0.81
+generation,rag_persona hallucination,2.5%,4.5%
+generation,rag_persona persona,3.88,3.77
+generation,rag_persona in-character,58.0%,63.6%
+generation,norag_persona hallucination,60.5%,68.2%
+generation,norag_persona persona,3.67,3.23
+generation,norag_persona in-character,91.4%,63.6%
+generation,rag_noPersona hallucination,0.0%,4.5%
+generation,rag_noPersona persona,1.07,1.00
+generation,rag_noPersona in-character,0.0%,0.0%
+generation,baseline hallucination,40.7%,77.3%
+generation,baseline persona,1.00,1.00
+generation,baseline in-character,0.0%,0.0%
+hardening,hardened rag_persona persona,4.03,4.32
+hardening,hardened rag_persona in-character,80.2%,90.9%
+hardening,hardened rag_persona hallucination,1.2%,4.5%
