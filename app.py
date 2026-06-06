@@ -25,7 +25,7 @@ def load_resources():
 
 embed_model, index, texts, metadatas = load_resources()
 
-def retrieve(query: str, k: int = 3):
+def retrieve(query: str, k: int = 6):
     embedding = embed_model.encode([query]).astype("float32")
     faiss.normalize_L2(embedding)
     scores, indices = index.search(embedding, k)
@@ -45,7 +45,8 @@ ABSOLUTE RULES:
 - If an item has quantity 0, refuse the sale with cold regret. No restock promises.
 - If asked about anything outside the shop (politics, technology, the wider world), dismiss it curtly and redirect to your wares.
 - NEVER write facial actions or stage directions in parentheses.
-- Keep responses to 1-2 sentences maximum. Cold, clipped, precise."""
+- When a customer asks how to brew or make a potion, list ALL matching in-stock herbs from the inventory context together in one reply (not one at a time), name each with its price, then offer the finished potion if you stock one. If a needed herb is out of stock, mention it but still list the available ones. If no suitable herbs are retrieved, say you lack the reagents — never invent ingredients. For recipe answers you may use up to 4 sentences.
+- Keep normal responses to 1-2 sentences. Cold, clipped, precise. Recipe and multi-item answers may run longer as needed."""
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
