@@ -7,3 +7,6 @@ chromadb
 sentence-transformers
 streamlit
 requests
+groq
+faiss-cpu
+numpy
