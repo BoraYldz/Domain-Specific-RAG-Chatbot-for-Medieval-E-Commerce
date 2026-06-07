@@ -13,7 +13,7 @@ from persona import HARDENED_PROMPT as SYSTEM_PROMPT, GEN_MODEL
 load_dotenv()
 
 # ── CLAUDE API TOGGLE
-USE_CLAUDE = False   # True = Claude API | False = Groq (free)
+USE_CLAUDE = True   # True = Claude API | False = Groq (free)
 
 
 claude_client = anthropic.Anthropic(api_key=os.getenv("ANTHROPIC_API_KEY")) if USE_CLAUDE else None
