@@ -13,4 +13,4 @@ rank_bm25
 anthropic
 openai
 matplotlib
-gtts
+edge-tts
