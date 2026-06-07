@@ -1,11 +1,12 @@
 import os
-import base64
 import io
+import base64
+import asyncio
 import streamlit as st
 import anthropic
+import edge_tts
 from groq import Groq
 from dotenv import load_dotenv
-from gtts import gTTS
 from rag_core import Retriever
 from persona import HARDENED_PROMPT as SYSTEM_PROMPT, GEN_MODEL
 
@@ -34,17 +35,24 @@ def load_retriever():
 
 retriever = load_retriever()
 
+# Voice settings (edge-tts — free neural TTS, no API key). Mature British female,
+# slowed + lowered for a cold, ancient tone. Try other voices:
+#   en-GB-LibbyNeural, en-GB-MaisieNeural, en-IE-EmilyNeural (Irish), en-US-AriaNeural
+VOICE = "en-IE-EmilyNeural"
+VOICE_RATE = "-12%"    # slower = older/colder
+VOICE_PITCH = "-12Hz"  # lower = colder
+
+async def _synthesize(text):
+    communicate = edge_tts.Communicate(text, VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH)
+    buf = io.BytesIO()
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            buf.write(chunk["data"])
+    return buf.getvalue()
+
 def speak(text):
     try:
-        clean = text
-        clean = clean.replace("Hmph", "Humph").replace("hmph", "humph")
-        clean = clean.replace("Nay", "No").replace("nay", "no")
-        clean = clean.replace("Aye,", "I,").replace("aye,", "i,")
-        tts = gTTS(text=clean, lang='en', tld='co.uk', slow=True)
-        buf = io.BytesIO()
-        tts.write_to_fp(buf)
-        buf.seek(0)
-        return buf.read()
+        return asyncio.run(_synthesize(text)) or None
     except Exception:
         return None
 
