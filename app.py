@@ -5,6 +5,7 @@ import asyncio
 import streamlit as st
 import anthropic
 import edge_tts
+import re
 from groq import Groq
 from dotenv import load_dotenv
 from rag_core import Retriever
@@ -23,7 +24,7 @@ CLAUDE_MODEL = "claude-sonnet-4-6"
 GROQ_MODEL   = GEN_MODEL  # from persona.py — llama-3.3-70b-versatile
 
 RETRIEVAL_MODE = "hybrid" # dense | bm25 | hybrid
-TOP_K = 5
+TOP_K = 12
 
 st.set_page_config(page_title="The Vault of Essence", page_icon="🧙‍♀️", layout="centered")
 st.title("🧙‍♀️ The Vault of Essence")
@@ -50,9 +51,29 @@ async def _synthesize(text):
             buf.write(chunk["data"])
     return buf.getvalue()
 
-def speak(text):
+def clean_for_tts(text: str) -> str:
+    """Cleans markdown formatting and tweaks pronunciation for TTS."""
+    
+    # Remove all asterisks (handles *, **, ***)
+    text = re.sub(r'\*+', '', text)
+    # Remove underscores if you ever use them for italics (e.g., _sigh_)
+    text = re.sub(r'_+', '', text)
+    
+    # Replace "Hmph" with "Humph" so the TTS pronounces it as a scoff 
+    # rather than spelling it out. re.IGNORECASE handles Hmph, hmph, HMPH.
+    text = re.sub(r'\bhmph\b', 'humph', text, flags=re.IGNORECASE)
+    
+    # Optional: Catch other common vowel-less sighs Mother Imelda might use
+    text = re.sub(r'\btch\b', 'tsk', text, flags=re.IGNORECASE)
+    text = re.sub(r'\bshh\b', 'shush', text, flags=re.IGNORECASE)
+    
+    return text
+
+def speak(text: str):
     try:
-        return asyncio.run(_synthesize(text)) or None
+        # clean_for_tts strips the markdown and fixes pronunciation
+        cleaned_text = clean_for_tts(text)
+        return asyncio.run(_synthesize(cleaned_text)) or None
     except Exception:
         return None
 
